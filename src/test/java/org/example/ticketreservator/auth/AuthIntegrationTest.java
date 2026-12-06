@@ -73,6 +73,21 @@ class AuthIntegrationTest {
     }
 
     @Test
+    void shouldRejectRegistrationWithTakenEmail() throws Exception {
+        registerAndGetToken("client@test.com");
+
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                    "email": "client@test.com",
+                                    "password": "password123"
+                                }
+                                """))
+                .andExpect(status().isConflict());
+    }
+
+    @Test
     void shouldLoginExistingUser() throws Exception {
         userRepository.save(new User(
                 "client@test.com",
