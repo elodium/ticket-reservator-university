@@ -10,31 +10,31 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class FilmService {
 
-    private final FilmRepository repository;
+    private final FilmRepository filmRepository;
 
-    public FilmService(FilmRepository repository) {
-        this.repository = repository;
+    public FilmService(FilmRepository filmRepository) {
+        this.filmRepository = filmRepository;
     }
 
     public List<FilmResponse> findAll() {
-        return repository.findAll(Sort.by("id")).stream()
+        return filmRepository.findAll(Sort.by("id")).stream()
                 .map(FilmService::toResponse)
                 .toList();
     }
 
     public FilmResponse findById(long id) {
-        return toResponse(getFilm(id));
+        return toResponse(findFilmOrThrow(id));
     }
 
     @Transactional
     public FilmResponse create(FilmRequest request) {
         Film film = new Film(request.title(), request.description(), request.durationMinutes(), request.genre());
-        return toResponse(repository.save(film));
+        return toResponse(filmRepository.save(film));
     }
 
     @Transactional
     public FilmResponse update(long id, FilmRequest request) {
-        Film film = getFilm(id);
+        Film film = findFilmOrThrow(id);
         // Hibernate automatically saves changes to the Film when the transaction commits
         film.update(request.title(), request.description(), request.durationMinutes(), request.genre());
         return toResponse(film);
@@ -42,7 +42,7 @@ public class FilmService {
 
     @Transactional
     public void delete(long id) {
-        repository.delete(getFilm(id));
+        filmRepository.delete(findFilmOrThrow(id));
     }
 
     private static FilmResponse toResponse(Film film) {
@@ -50,7 +50,7 @@ public class FilmService {
                 film.getDurationMinutes(), film.getGenre());
     }
 
-    private Film getFilm(long id) {
-        return repository.findById(id).orElseThrow(() -> new FilmNotFoundException(id));
+    private Film findFilmOrThrow(long id) {
+        return filmRepository.findById(id).orElseThrow(() -> new FilmNotFoundException(id));
     }
 }
