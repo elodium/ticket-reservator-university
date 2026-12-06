@@ -1,6 +1,8 @@
 package org.example.ticketreservator.film;
 
-class FilmNotFoundException extends RuntimeException {
+import org.example.ticketreservator.common.exception.ResourceNotFoundException;
+
+class FilmNotFoundException extends ResourceNotFoundException {
 
     FilmNotFoundException(long id) {
         super("Film " + id + " does not exist");
