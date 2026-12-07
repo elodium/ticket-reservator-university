@@ -3,6 +3,7 @@ package org.example.ticketreservator.film;
 import java.util.List;
 
 import org.springframework.data.domain.Sort;
+import org.example.ticketreservator.screening.ScheduledResourceException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,6 +43,9 @@ public class FilmService {
 
     @Transactional
     public void delete(long id) {
+        if (filmRepository.hasScreenings(id)) {
+            throw new ScheduledResourceException("Film", id);
+        }
         filmRepository.delete(findFilmOrThrow(id));
     }
 
@@ -50,7 +54,7 @@ public class FilmService {
                 film.getDurationMinutes(), film.getGenre());
     }
 
-    private Film findFilmOrThrow(long id) {
+    public Film findFilmOrThrow(long id) {
         return filmRepository.findById(id).orElseThrow(() -> new FilmNotFoundException(id));
     }
 }
