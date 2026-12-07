@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Sort;
+import org.example.ticketreservator.screening.ScheduledResourceException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,6 +41,9 @@ public class HallService {
 
     @Transactional
     public void delete(long id) {
+        if (halls.hasScreenings(id)) {
+            throw new ScheduledResourceException("Hall", id);
+        }
         halls.delete(getHall(id));
     }
 
