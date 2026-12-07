@@ -43,7 +43,7 @@ public class HallService {
         halls.delete(getHall(id));
     }
 
-    private Hall getHall(long id) {
+    public Hall getHall(long id) {
         return halls.findById(id).orElseThrow(() -> new HallNotFoundException(id));
     }
 

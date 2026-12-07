@@ -36,8 +36,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/films/**", "/api/halls/**").hasAnyRole("CLIENT", "ADMIN")
-                        .requestMatchers("/api/films/**", "/api/halls/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/films/**", "/api/halls/**", "/api/seats/**").hasAnyRole("CLIENT", "ADMIN")
+                        .requestMatchers("/api/films/**", "/api/halls/**", "/api/seats/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(
