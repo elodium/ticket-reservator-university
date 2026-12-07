@@ -44,4 +44,8 @@ public class User {
     public UserRole getRole() {
         return role;
     }
+
+    public boolean isAdmin() {
+        return role == UserRole.ADMIN;
+    }
 }
