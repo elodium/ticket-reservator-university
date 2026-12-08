@@ -43,7 +43,12 @@ public class SeatService {
 
     @Transactional
     public void delete(long id) {
-        seats.delete(getSeat(id));
+        if (seats.deleteIfUnreserved(id) == 0) {
+            if (seats.existsById(id)) {
+                throw new SeatHasReservationsException(id);
+            }
+            throw new SeatNotFoundException(id);
+        }
     }
 
     public Seat getSeat(long id) {
