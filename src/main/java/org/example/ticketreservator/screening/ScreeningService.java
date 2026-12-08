@@ -23,9 +23,7 @@ public class ScreeningService {
     }
 
     public List<ScreeningResponse> list(Long filmId, LocalDate date) {
-        var from = date == null ? null : date.atStartOfDay();
-        var until = from == null ? null : from.plusDays(1);
-        return screenings.list(filmId, from, until).stream().map(ScreeningResponse::from).toList();
+        return screenings.list(filmId, date).stream().map(ScreeningResponse::from).toList();
     }
 
     public ScreeningResponse findById(long id) {
