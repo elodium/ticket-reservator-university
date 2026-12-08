@@ -1,1 +1,19 @@
-{"halls":[{"name":"Main","seats":[{"row":1,"number":1,"type":"STANDARD"},{"row":1,"number":2,"type":"COUPLE"}]}]}
+{
+  "halls": [
+    {
+      "name": "Main",
+      "seats": [
+        {
+          "row": 1,
+          "number": 1,
+          "type": "STANDARD"
+        },
+        {
+          "row": 1,
+          "number": 2,
+          "type": "COUPLE"
+        }
+      ]
+    }
+  ]
+}
