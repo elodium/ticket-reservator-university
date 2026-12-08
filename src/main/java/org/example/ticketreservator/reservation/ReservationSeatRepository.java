@@ -13,4 +13,10 @@ public interface ReservationSeatRepository extends JpaRepository<ReservationSeat
             where rs.screening.id = :screeningId and rs.active = true and rs.seat.id in :seatIds
             """)
     List<Long> findReservedSeatIds(long screeningId, Collection<Long> seatIds);
+
+    @Query("""
+            select rs.seat.id from ReservationSeat rs
+            where rs.screening.id = :screeningId and rs.active = true
+            """)
+    List<Long> findReservedSeatIds(long screeningId);
 }

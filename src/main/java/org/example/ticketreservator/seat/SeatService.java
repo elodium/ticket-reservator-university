@@ -21,8 +21,12 @@ public class SeatService {
     }
 
     public List<SeatResponse> list(long hallId) {
+        return getHallSeats(hallId).stream().map(SeatResponse::from).toList();
+    }
+
+    public List<Seat> getHallSeats(long hallId) {
         halls.getHall(hallId);
-        return seats.findByHallIdOrderByRowAscNumberAsc(hallId).stream().map(SeatResponse::from).toList();
+        return seats.findByHallIdOrderByRowAscNumberAsc(hallId);
     }
 
     @Transactional
