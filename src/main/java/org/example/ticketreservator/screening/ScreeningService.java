@@ -57,7 +57,7 @@ public class ScreeningService {
         screenings.delete(getScreening(id));
     }
 
-    private Screening getScreening(long id) {
+    public Screening getScreening(long id) {
         return screenings.findById(id).orElseThrow(() -> new ScreeningNotFoundException(id));
     }
 }

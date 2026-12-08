@@ -42,7 +42,7 @@ public class SeatService {
         seats.delete(getSeat(id));
     }
 
-    private Seat getSeat(long id) {
+    public Seat getSeat(long id) {
         return seats.findById(id).orElseThrow(() -> new SeatNotFoundException(id));
     }
 
