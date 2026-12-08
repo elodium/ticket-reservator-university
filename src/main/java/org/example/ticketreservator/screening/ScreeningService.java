@@ -52,7 +52,12 @@ public class ScreeningService {
 
     @Transactional
     public void delete(long id) {
-        screenings.delete(getScreening(id));
+        screenings.lockScheduleForWrite();
+        Screening screening = getScreening(id);
+        if (screenings.hasReservations(id)) {
+            throw new ScreeningHasReservationsException(id);
+        }
+        screenings.delete(screening);
     }
 
     public Screening getScreening(long id) {

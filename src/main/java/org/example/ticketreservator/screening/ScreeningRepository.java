@@ -24,11 +24,12 @@ public interface ScreeningRepository extends JpaRepository<Screening, Long> {
             """)
     List<Screening> list(Long filmId, LocalDateTime fromTime, LocalDateTime untilTime);
 
-    // In a deferred SQLite transaction the first write acquires the writer lock.
-    // Acquire it before reading the schedule, without modifying an existing screening.
     @Modifying
     @Query(value = "UPDATE screenings SET id = id WHERE 0", nativeQuery = true)
     void lockScheduleForWrite();
+
+    @Query("select count(r) > 0 from Reservation r where r.screening.id = :id")
+    boolean hasReservations(long id);
 
     @Query("""
             select count(s) > 0 from Screening s
