@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="halls">
+    <xs:complexType><xs:sequence>
+      <xs:element name="hall" type="hall" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+  <xs:complexType name="hall">
+    <xs:all>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="seats">
+        <xs:complexType><xs:sequence>
+          <xs:element name="seat" type="seat" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+    </xs:all>
+  </xs:complexType>
+  <xs:complexType name="seat">
+    <xs:all>
+      <xs:element name="row" type="xs:int"/>
+      <xs:element name="number" type="xs:int"/>
+      <xs:element name="type" type="xs:string"/>
+    </xs:all>
+  </xs:complexType>
+</xs:schema>
