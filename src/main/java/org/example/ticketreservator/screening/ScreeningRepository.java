@@ -1,5 +1,6 @@
 package org.example.ticketreservator.screening;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -9,8 +10,13 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface ScreeningRepository extends JpaRepository<Screening, Long> {
 
+    default List<Screening> list(Long filmId, LocalDate date) {
+        var from = date == null ? null : date.atStartOfDay();
+        return list(filmId, from, from == null ? null : from.plusDays(1));
+    }
+
     @Query("""
-            select s from Screening s
+            select s from Screening s join fetch s.film join fetch s.hall
             where (:filmId is null or s.film.id = :filmId)
               and (:fromTime is null or s.startTime >= :fromTime)
               and (:untilTime is null or s.startTime < :untilTime)
