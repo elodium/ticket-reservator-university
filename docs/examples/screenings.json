@@ -1,0 +1,15 @@
+{
+  "screenings": [
+    {
+      "id": 1,
+      "filmId": 1,
+      "filmTitle": "Arrival",
+      "hallId": 1,
+      "hallName": "Main",
+      "startTime": "2026-12-08T18:00:00",
+      "endTime": "2026-12-08T19:56:00",
+      "technology": "REGULAR",
+      "basePrice": 25.50
+    }
+  ]
+}
